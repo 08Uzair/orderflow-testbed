@@ -3,7 +3,9 @@
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function isEmail(value) {
-  return typeof value === "string" && EMAIL.test(value);
+  if (typeof value !== "string") return false;
+  const trimmed = value.trim();
+  return trimmed.length <= 254 && EMAIL.test(trimmed);
 }
 
 function isPositiveInt(value) {
