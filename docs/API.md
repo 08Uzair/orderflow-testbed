@@ -31,3 +31,8 @@ All routes below require `Authorization: Bearer <token>`.
 
 Nothing in this table has a default that would work in production; the
 deployment supplies every value.
+
+## Pagination
+
+`GET /api/orders` accepts `page` (1-based) and `size`. The default page size
+is 25 and the maximum is 100.

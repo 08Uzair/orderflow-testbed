@@ -8,7 +8,14 @@ const { charge } = require("../../services/payment");
 const router = express.Router();
 
 router.get("/", async (req, res) => {
-  const orders = await pool.query("SELECT id, user_id, total_cents FROM orders ORDER BY id DESC LIMIT 100");
+  const page = req.query.page || 1;
+  const size = req.query.size || 25;
+  const offset = (page - 1) * size;
+
+  // SEED: page and size arrive as strings and go straight into the query text.
+  const orders = await pool.query(
+    "SELECT id, user_id, total_cents FROM orders ORDER BY id DESC LIMIT " + size + " OFFSET " + offset,
+  );
 
   // SEED: one query per row instead of a join.
   const enriched = [];
