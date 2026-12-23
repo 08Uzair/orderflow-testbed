@@ -1,0 +1,8 @@
+:root { --ink: #1f2328; --line: #d1d9e0; --accent: #1f883d; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.5 system-ui, sans-serif; color: var(--ink); }
+.bar { border-bottom: 1px solid var(--line); padding: 12px 20px; }
+.bar h1 { margin: 0; font-size: 16px; }
+main { max-width: 780px; margin: 0 auto; padding: 20px; }
+article { border: 1px solid var(--line); border-radius: 6px; padding: 12px; margin-bottom: 8px; }
+button { background: var(--accent); color: #fff; border: 0; border-radius: 6px; padding: 6px 12px; }

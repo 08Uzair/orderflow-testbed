@@ -1,0 +1,2 @@
+# The pipeline runs on the standard library only.
+# Pinned here so CI installs nothing unexpected.
