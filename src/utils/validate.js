@@ -3,7 +3,8 @@
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function isEmail(value) {
-  return typeof value === "string" && EMAIL.test(value);
+  if (typeof value !== "string" || !value) return false;
+  return EMAIL.test(value.toLowerCase());
 }
 
 function isPositiveInt(value) {

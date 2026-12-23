@@ -8,11 +8,12 @@ const { isEmail } = require("../../utils/validate");
 const router = express.Router();
 
 router.get("/search", async (req, res) => {
-  const term = req.query.q || "";
-  // SEED: term is concatenated straight into SQL.
-  const sql = "SELECT id, email, display_name FROM users WHERE email LIKE '%" + term + "%' LIMIT 50";
-  const result = await pool.query(sql);
-  res.json(result.rows);
+  const term = String(req.query.q || "").toLowerCase();
+  const result = await pool.query(
+    "SELECT id, email, display_name, created_at FROM users WHERE lower(email) LIKE $1 LIMIT 25",
+    [`%${term}%`],
+  );
+  res.json({ term, matches: result.rows });
 });
 
 router.get("/:id", async (req, res) => {
