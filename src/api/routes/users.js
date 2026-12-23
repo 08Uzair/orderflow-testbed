@@ -8,10 +8,16 @@ const { isEmail } = require("../../utils/validate");
 const router = express.Router();
 
 router.get("/search", async (req, res) => {
-  const term = req.query.q || "";
-  // SEED: term is concatenated straight into SQL.
-  const sql = "SELECT id, email, display_name FROM users WHERE email LIKE '%" + term + "%' LIMIT 50";
-  const result = await pool.query(sql);
+  const term = String(req.query.q || "");
+
+  if (term.length < 2) {
+    return res.status(400).json({ error: "search term must be at least 2 characters" });
+  }
+
+  const result = await pool.query(
+    "SELECT id, email, display_name FROM users WHERE email LIKE $1 ORDER BY email LIMIT 50",
+    [`%${term}%`],
+  );
   res.json(result.rows);
 });
 
